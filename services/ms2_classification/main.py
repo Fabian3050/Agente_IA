@@ -16,8 +16,6 @@ from sqlalchemy.orm import Session
 from common.database import get_db, Base, engine
 from models import ClassificationRequest, ClassificationResultResponse, Category
 from services.classification_service import MS2ClassificationWorker
-from api.classification_router import router as classification_router
-from api.ollama_router import router as ollama_router
 
 app = FastAPI(
     title="MS2: Clasificación Área OCDE / ODS",
@@ -34,10 +32,6 @@ app.add_middleware(
 )
 
 worker = MS2ClassificationWorker()
-
-# Registrar routers trasladados desde app/
-app.include_router(classification_router)
-app.include_router(ollama_router)
 
 
 @app.on_event("startup")

@@ -21,8 +21,6 @@ from common.database import get_db, Base, engine, SessionLocal
 from common.messaging import publish_event, start_background_consumer
 from models import RetrievalRequest, RetrievalResponse, ExternalAPISource
 from services.retrieval_service import MS1RetrievalWorker
-from api.metadata_router import router as metadata_router
-from api.unpaywall_router import router as unpaywall_router
 
 logger = logging.getLogger(__name__)
 
@@ -41,10 +39,6 @@ app.add_middleware(
 )
 
 worker = MS1RetrievalWorker()
-
-# Registrar routers trasladados desde app/
-app.include_router(metadata_router)
-app.include_router(unpaywall_router)
 
 
 def process_rabbitmq_request(payload: dict):
